@@ -1,0 +1,12 @@
+{
+  "source_url": "https://snap.stanford.edu/data/soc-Epinions1.txt.gz",
+  "source_name": "SNAP soc-Epinions1",
+  "source_relationships": 508837,
+  "sampled_relationships": 120000,
+  "sampled_nodes": 39313,
+  "seed": 20260822,
+  "nodes_path": "data\\nodes.csv",
+  "relationships_path": "data\\relationships.csv",
+  "sha256_nodes": "2a3533fce5950002298f0e6011cc9b2c8f09747071e66516e48d91d10b23e446",
+  "sha256_relationships": "f95863f01f86bb672430c6dfb4de1c2302a285a344a102270b30cdfb21664724"
+}

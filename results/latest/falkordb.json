@@ -1,0 +1,198 @@
+{
+  "platform": "falkordb",
+  "display_name": "FalkorDB",
+  "timestamp_utc": "20260823T154314Z",
+  "harness_version": "0.1.0",
+  "dataset": {
+    "source_url": "https://snap.stanford.edu/data/soc-Epinions1.txt.gz",
+    "source_name": "SNAP soc-Epinions1",
+    "source_relationships": 508837,
+    "sampled_relationships": 120000,
+    "sampled_nodes": 39313,
+    "seed": 20260822,
+    "nodes_path": "data\\nodes.csv",
+    "relationships_path": "data\\relationships.csv",
+    "sha256_nodes": "2a3533fce5950002298f0e6011cc9b2c8f09747071e66516e48d91d10b23e446",
+    "sha256_relationships": "f95863f01f86bb672430c6dfb4de1c2302a285a344a102270b30cdfb21664724"
+  },
+  "environment": {
+    "client_hostname": "DESKTOP-5SGFACE",
+    "client_python": "3.11.9",
+    "client_os": "Windows-10-10.0.26200-SP0",
+    "platform_tier": "docker-community",
+    "platform_region": "local-smoke-test",
+    "advertised_resources": {
+      "vcpu": 0.5,
+      "memory_mb": 512.0,
+      "storage_gb": 1.0,
+      "notes": "Local Docker smoke test."
+    },
+    "client_region_note": "Record the benchmark client VM/provider/region in README before submission."
+  },
+  "fairness": {
+    "valid": false,
+    "resource_parity_valid": true,
+    "region_parity_valid": false,
+    "warnings": [
+      "Platforms are configured in different region labels: local-smoke-test, us-east4"
+    ],
+    "platform_specs": {
+      "cognodb": {
+        "tier": "c0",
+        "region": "us-east4",
+        "vcpu": 0.5,
+        "memory_mb": 512.0,
+        "storage_gb": 1.0,
+        "notes": "Free c0 instance; burstable up to 0.5 vCPU; 512 MB RAM; 1 GiB storage."
+      },
+      "falkordb": {
+        "tier": "docker-community",
+        "region": "local-smoke-test",
+        "vcpu": 0.5,
+        "memory_mb": 512.0,
+        "storage_gb": 1.0,
+        "notes": "Local Docker smoke test."
+      }
+    },
+    "comparisons": [
+      {
+        "baseline": "cognodb",
+        "platform": "falkordb",
+        "percent_deltas": {
+          "vcpu": 0.0,
+          "memory_mb": 0.0,
+          "storage_gb": 0.0
+        },
+        "within_tolerance": true
+      }
+    ]
+  },
+  "ingest": {
+    "node_count": 39313,
+    "relationship_count": 120000,
+    "node_seconds": 2.053,
+    "relationship_seconds": 12.51,
+    "total_seconds": 14.563,
+    "nodes_per_second": 19145.26,
+    "relationships_per_second": 9592.44
+  },
+  "reads": {
+    "point_lookup": {
+      "iterations": 120,
+      "successes": 120,
+      "errors": 0,
+      "p50_ms": 0.867,
+      "p95_ms": 1.448,
+      "mean_ms": 0.938,
+      "min_ms": 0.545,
+      "max_ms": 1.673,
+      "stddev_ms": 0.252
+    },
+    "filtered_lookup": {
+      "iterations": 120,
+      "successes": 120,
+      "errors": 0,
+      "p50_ms": 1.869,
+      "p95_ms": 2.764,
+      "mean_ms": 1.971,
+      "min_ms": 1.162,
+      "max_ms": 3.266,
+      "stddev_ms": 0.386
+    },
+    "aggregation": {
+      "iterations": 120,
+      "successes": 120,
+      "errors": 0,
+      "p50_ms": 10.645,
+      "p95_ms": 47.131,
+      "mean_ms": 15.67,
+      "min_ms": 6.731,
+      "max_ms": 52.799,
+      "stddev_ms": 13.74
+    },
+    "traversal_1_hop": {
+      "iterations": 120,
+      "successes": 120,
+      "errors": 0,
+      "p50_ms": 1.074,
+      "p95_ms": 1.586,
+      "mean_ms": 1.133,
+      "min_ms": 0.702,
+      "max_ms": 2.732,
+      "stddev_ms": 0.283
+    },
+    "traversal_2_hop": {
+      "iterations": 120,
+      "successes": 120,
+      "errors": 0,
+      "p50_ms": 0.996,
+      "p95_ms": 1.363,
+      "mean_ms": 1.027,
+      "min_ms": 0.7,
+      "max_ms": 1.895,
+      "stddev_ms": 0.213
+    },
+    "traversal_3_hop": {
+      "iterations": 120,
+      "successes": 120,
+      "errors": 0,
+      "p50_ms": 1.254,
+      "p95_ms": 2.519,
+      "mean_ms": 1.408,
+      "min_ms": 0.632,
+      "max_ms": 6.345,
+      "stddev_ms": 0.763
+    }
+  },
+  "mixed": [
+    {
+      "concurrency": 1,
+      "duration_seconds": 20.002,
+      "read_ratio": 0.9,
+      "attempted_ops": 16720,
+      "successful_ops": 16720,
+      "read_ops": 15054,
+      "write_ops": 1666,
+      "errors": 0,
+      "qps": 835.91,
+      "success_qps": 835.91,
+      "p50_ms": 1.127,
+      "p95_ms": 1.742
+    },
+    {
+      "concurrency": 10,
+      "duration_seconds": 20.002,
+      "read_ratio": 0.9,
+      "attempted_ops": 20275,
+      "successful_ops": 20275,
+      "read_ops": 18275,
+      "write_ops": 2000,
+      "errors": 0,
+      "qps": 1013.63,
+      "success_qps": 1013.63,
+      "p50_ms": 3.235,
+      "p95_ms": 68.511
+    },
+    {
+      "concurrency": 40,
+      "duration_seconds": 20.073,
+      "read_ratio": 0.9,
+      "attempted_ops": 21686,
+      "successful_ops": 21669,
+      "read_ops": 19456,
+      "write_ops": 2230,
+      "errors": 17,
+      "qps": 1080.34,
+      "success_qps": 1079.5,
+      "p50_ms": 16.226,
+      "p95_ms": 90.332
+    }
+  ],
+  "footprint": {
+    "observable": false,
+    "notes": "not observable through the benchmark client"
+  },
+  "caveats": [
+    "Platforms are configured in different region labels: local-smoke-test, us-east4"
+  ]
+}

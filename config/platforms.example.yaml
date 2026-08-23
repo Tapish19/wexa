@@ -1,0 +1,91 @@
+# IMPORTANT: Replace every advertised resource value with the exact current value
+# shown by the vendor console/docs for the tier you actually benchmark.
+# The runner records these values in every result file and the fairness validator
+# refuses to call a run "resource-parity valid" when they differ beyond tolerance.
+
+platforms:
+  cognodb:
+    enabled: true
+    adapter: bolt
+    dialect: cognodb
+    display_name: CognoDB Cloud
+    uri_env: COGNODB_URI
+    user_env: COGNODB_USER
+    password_env: COGNODB_PASSWORD
+    database: null
+    region: REPLACE_ME
+    tier: c0
+    advertised:
+      vcpu: 0.5
+      memory_mb: 256
+      storage_gb: 1
+      notes: "burstable shared capacity; verify current console/docs before the run"
+
+  neo4j:
+    enabled: true
+    adapter: bolt
+    dialect: neo4j
+    display_name: Neo4j AuraDB
+    uri_env: NEO4J_URI
+    user_env: NEO4J_USER
+    password_env: NEO4J_PASSWORD
+    database: neo4j
+    region: REPLACE_ME
+    tier: REPLACE_ME
+    advertised:
+      vcpu: null
+      memory_mb: null
+      storage_gb: null
+      notes: "fill from the exact Aura tier/instance used"
+
+  memgraph:
+    enabled: true
+    adapter: bolt
+    dialect: memgraph
+    display_name: Memgraph
+    uri_env: MEMGRAPH_URI
+    user_env: MEMGRAPH_USER
+    password_env: MEMGRAPH_PASSWORD
+    database: null
+    region: REPLACE_ME
+    tier: REPLACE_ME
+    advertised:
+      vcpu: null
+      memory_mb: null
+      storage_gb: null
+      notes: "cloud or self-hosted; record the exact capped resources"
+
+  falkordb:
+    enabled: true
+    adapter: falkordb
+    display_name: FalkorDB
+    host_env: FALKORDB_HOST
+    port_env: FALKORDB_PORT
+    user_env: FALKORDB_USER
+    password_env: FALKORDB_PASSWORD
+    ssl_env: FALKORDB_SSL
+    graph_name: graphbench
+    region: REPLACE_ME
+    tier: REPLACE_ME
+    advertised:
+      vcpu: null
+      memory_mb: null
+      storage_gb: null
+      notes: "free cloud tier currently advertises 100 MB RAM; verify before use"
+
+  arangodb:
+    enabled: true
+    adapter: arangodb
+    display_name: ArangoDB / ArangoGraph
+    url_env: ARANGODB_URL
+    database_env: ARANGODB_DATABASE
+    user_env: ARANGODB_USER
+    password_env: ARANGODB_PASSWORD
+    graph_name: graphbench
+    region: REPLACE_ME
+    tier: REPLACE_ME
+    advertised:
+      vcpu: null
+      memory_mb: null
+      storage_gb: null
+      notes: "fill from the exact deployment used"

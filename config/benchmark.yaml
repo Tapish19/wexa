@@ -1,0 +1,25 @@
+dataset:
+  url: https://snap.stanford.edu/data/soc-Epinions1.txt.gz
+  sample_relationships: 120000
+  seed: 20260822
+  node_batch_size: 1000
+  relationship_batch_size: 1000
+
+read_benchmark:
+  warmup_iterations: 25
+  measured_iterations: 120
+  start_node_count: 64
+  filtered_result_limit: 100
+  traversal_depths: [1, 2, 3]
+
+mixed_benchmark:
+  duration_seconds: 20
+  read_ratio: 0.90
+  concurrency: [1, 10, 40]
+  seed: 20260822
+
+fairness:
+  cpu_tolerance_percent: 10
+  memory_tolerance_percent: 10
+  storage_tolerance_percent: 20
+  require_same_region_family: true

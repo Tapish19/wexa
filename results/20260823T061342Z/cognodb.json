@@ -1,0 +1,175 @@
+{
+  "platform": "cognodb",
+  "display_name": "CognoDB Cloud",
+  "timestamp_utc": "20260823T061342Z",
+  "harness_version": "0.1.0",
+  "dataset": {
+    "source_url": "https://snap.stanford.edu/data/soc-Epinions1.txt.gz",
+    "source_name": "SNAP soc-Epinions1",
+    "source_relationships": 508837,
+    "sampled_relationships": 120000,
+    "sampled_nodes": 39313,
+    "seed": 20260822,
+    "nodes_path": "data\\nodes.csv",
+    "relationships_path": "data\\relationships.csv",
+    "sha256_nodes": "2a3533fce5950002298f0e6011cc9b2c8f09747071e66516e48d91d10b23e446",
+    "sha256_relationships": "f95863f01f86bb672430c6dfb4de1c2302a285a344a102270b30cdfb21664724"
+  },
+  "environment": {
+    "client_hostname": "DESKTOP-5SGFACE",
+    "client_python": "3.11.9",
+    "client_os": "Windows-10-10.0.26200-SP0",
+    "platform_tier": "c0",
+    "platform_region": "us-east4",
+    "advertised_resources": {
+      "vcpu": 0.5,
+      "memory_mb": 512.0,
+      "storage_gb": 1.0,
+      "notes": "Free c0 instance; burstable up to 0.5 vCPU; 512 MB RAM; 1 GiB storage; max 200 connections; up to 500 IOPS"
+    },
+    "client_region_note": "Record the benchmark client VM/provider/region in README before submission."
+  },
+  "fairness": {
+    "valid": true,
+    "resource_parity_valid": true,
+    "region_parity_valid": true,
+    "warnings": [],
+    "platform_specs": {
+      "cognodb": {
+        "tier": "c0",
+        "region": "us-east4",
+        "vcpu": 0.5,
+        "memory_mb": 512.0,
+        "storage_gb": 1.0,
+        "notes": "Free c0 instance; burstable up to 0.5 vCPU; 512 MB RAM; 1 GiB storage; max 200 connections; up to 500 IOPS"
+      }
+    },
+    "comparisons": []
+  },
+  "ingest": {
+    "node_count": 39313,
+    "relationship_count": 120000,
+    "node_seconds": 31.754,
+    "relationship_seconds": 49.92,
+    "total_seconds": 81.674,
+    "nodes_per_second": 1238.04,
+    "relationships_per_second": 2403.86
+  },
+  "reads": {
+    "point_lookup": {
+      "iterations": 120,
+      "successes": 120,
+      "errors": 0,
+      "p50_ms": 332.812,
+      "p95_ms": 658.869,
+      "mean_ms": 368.754,
+      "min_ms": 242.454,
+      "max_ms": 1233.652,
+      "stddev_ms": 156.272
+    },
+    "filtered_lookup": {
+      "iterations": 120,
+      "successes": 120,
+      "errors": 0,
+      "p50_ms": 398.675,
+      "p95_ms": 750.276,
+      "mean_ms": 424.263,
+      "min_ms": 246.635,
+      "max_ms": 1788.964,
+      "stddev_ms": 207.441
+    },
+    "aggregation": {
+      "iterations": 120,
+      "successes": 120,
+      "errors": 0,
+      "p50_ms": 393.92,
+      "p95_ms": 1084.42,
+      "mean_ms": 510.968,
+      "min_ms": 325.145,
+      "max_ms": 1803.479,
+      "stddev_ms": 262.195
+    },
+    "traversal_1_hop": {
+      "iterations": 120,
+      "successes": 120,
+      "errors": 0,
+      "p50_ms": 328.295,
+      "p95_ms": 489.134,
+      "mean_ms": 344.816,
+      "min_ms": 242.38,
+      "max_ms": 1304.162,
+      "stddev_ms": 151.258
+    },
+    "traversal_2_hop": {
+      "iterations": 120,
+      "successes": 120,
+      "errors": 0,
+      "p50_ms": 274.681,
+      "p95_ms": 781.048,
+      "mean_ms": 365.75,
+      "min_ms": 242.852,
+      "max_ms": 1450.937,
+      "stddev_ms": 226.144
+    },
+    "traversal_3_hop": {
+      "iterations": 120,
+      "successes": 120,
+      "errors": 0,
+      "p50_ms": 292.437,
+      "p95_ms": 618.924,
+      "mean_ms": 381.198,
+      "min_ms": 242.843,
+      "max_ms": 1950.606,
+      "stddev_ms": 253.849
+    }
+  },
+  "mixed": [
+    {
+      "concurrency": 1,
+      "duration_seconds": 20.191,
+      "read_ratio": 0.9,
+      "attempted_ops": 59,
+      "successful_ops": 59,
+      "read_ops": 54,
+      "write_ops": 5,
+      "errors": 0,
+      "qps": 2.92,
+      "success_qps": 2.92,
+      "p50_ms": 315.443,
+      "p95_ms": 541.488
+    },
+    {
+      "concurrency": 10,
+      "duration_seconds": 20.039,
+      "read_ratio": 0.9,
+      "attempted_ops": 525,
+      "successful_ops": 524,
+      "read_ops": 462,
+      "write_ops": 63,
+      "errors": 1,
+      "qps": 26.2,
+      "success_qps": 26.15,
+      "p50_ms": 333.555,
+      "p95_ms": 516.605
+    },
+    {
+      "concurrency": 40,
+      "duration_seconds": 20.426,
+      "read_ratio": 0.9,
+      "attempted_ops": 2495,
+      "successful_ops": 2493,
+      "read_ops": 2247,
+      "write_ops": 248,
+      "errors": 2,
+      "qps": 122.15,
+      "success_qps": 122.05,
+      "p50_ms": 262.362,
+      "p95_ms": 515.673
+    }
+  ],
+  "footprint": {
+    "observable": false,
+    "notes": "not observable through the benchmark client"
+  },
+  "caveats": []
+}

@@ -1,0 +1,25 @@
+# Optional local comparator services for development only.
+# Do NOT claim these are resource-parity benchmark runs unless you explicitly cap
+# and verify each service to the same resource envelope as CognoDB.
+services:
+  memgraph:
+    image: memgraph/memgraph:latest
+    command: ["--log-level=WARNING"]
+    ports:
+      - "7688:7687"
+    restart: unless-stopped
+
+  falkordb:
+    image: falkordb/falkordb:latest
+    ports:
+      - "6379:6379"
+      - "3000:3000"
+    restart: unless-stopped
+
+  arangodb:
+    image: arangodb:3.12
+    environment:
+      ARANGO_ROOT_PASSWORD: graphbench
+    ports:
+      - "8529:8529"
+    restart: unless-stopped

@@ -1,0 +1,85 @@
+platforms:
+  cognodb:
+    enabled: true
+    adapter: bolt
+    dialect: cognodb
+    display_name: CognoDB Cloud
+    uri_env: COGNODB_URI
+    user_env: COGNODB_USER
+    password_env: COGNODB_PASSWORD
+    database: null
+    region: us-east4
+    tier: c0
+    advertised:
+      vcpu: 0.5
+      memory_mb: 512
+      storage_gb: 1
+      notes: "Free c0 instance; burstable up to 0.5 vCPU; 512 MB RAM; 1 GiB storage."
+
+  neo4j:
+    enabled: false
+    adapter: bolt
+    dialect: neo4j
+    display_name: Neo4j Community
+    uri_env: NEO4J_URI
+    user_env: NEO4J_USER
+    password_env: NEO4J_PASSWORD
+    database: neo4j
+    region: local-smoke-test
+    tier: docker-community
+    advertised:
+      vcpu: 0.5
+      memory_mb: 512
+      storage_gb: 1
+      notes: "Local Docker smoke test."
+
+  memgraph:
+    enabled: false
+    adapter: bolt
+    dialect: memgraph
+    display_name: Memgraph
+    uri_env: MEMGRAPH_URI
+    user_env: MEMGRAPH_USER
+    password_env: MEMGRAPH_PASSWORD
+    database: null
+    region: local-smoke-test
+    tier: docker-community
+    advertised:
+      vcpu: 0.5
+      memory_mb: 512
+      storage_gb: 1
+      notes: "Local Docker smoke test."
+
+  falkordb:
+    enabled: false
+    adapter: falkordb
+    display_name: FalkorDB
+    host_env: FALKORDB_HOST
+    port_env: FALKORDB_PORT
+    user_env: FALKORDB_USER
+    password_env: FALKORDB_PASSWORD
+    ssl_env: FALKORDB_SSL
+    graph_name: graphbench
+    region: local-smoke-test
+    tier: docker-community
+    advertised:
+      vcpu: 0.5
+      memory_mb: 512
+      storage_gb: 1
+      notes: "Local Docker smoke test."
+
+  arangodb:
+    enabled: true
+    adapter: arangodb
+    display_name: ArangoDB
+    url_env: ARANGODB_URL
+    database_env: ARANGODB_DATABASE
+    user_env: ARANGODB_USER
+    password_env: ARANGODB_PASSWORD
+    region: local-smoke-test
+    tier: docker-community
+    advertised:
+      vcpu: 0.5
+      memory_mb: 512
+      storage_gb: 1
+      notes: "Local Docker smoke test."
